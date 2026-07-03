@@ -8,7 +8,24 @@
     "README.md": "AGENTS.md, CLAUDE.md,"
   },
   "workbench.colorCustomizations": {
-    "editorWhitespace.foreground": "#fbff00"
+    "editorWhitespace.foreground": "#fbff00",
+    "activityBar.activeBackground": "#fbed80",
+    "activityBar.background": "#fbed80",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#06b9a5",
+    "activityBarBadge.foreground": "#15202b",
+    "commandCenter.border": "#15202b99",
+    "sash.hoverBorder": "#fbed80",
+    "statusBar.background": "#f9e64f",
+    "statusBar.foreground": "#15202b",
+    "statusBarItem.hoverBackground": "#f7df1e",
+    "statusBarItem.remoteBackground": "#f9e64f",
+    "statusBarItem.remoteForeground": "#15202b",
+    "titleBar.activeBackground": "#f9e64f",
+    "titleBar.activeForeground": "#15202b",
+    "titleBar.inactiveBackground": "#f9e64f99",
+    "titleBar.inactiveForeground": "#15202b99"
   },
 
   // #region tailwindCSS ---start
@@ -45,7 +62,8 @@
     ]
   ],
   "tailwind-fold.autoFold": false,
-  "cSpell.words": ["ILIKE", "rmax", "rmin", "Theodorus", "unixtime"],
-  "js/ts.tsdk.path": "node_modules\\typescript\\lib"
   // #endregion tailwindCSS ---end
+  "cSpell.words": ["ILIKE", "rmax", "rmin", "Theodorus", "unixtime"],
+  "peacock.color": "#f9e64f",
+  "js/ts.tsdk.path": "node_modules\\typescript\\lib"
 }
