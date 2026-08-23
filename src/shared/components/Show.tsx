@@ -1,15 +1,18 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { isEmpty, isFunction } from "radash";
 
-import { isNullish } from "../utils/tools";
+import { isNullish } from "@/shared/utils/tools";
 
 type ShowProps<T> = {
   fallback?: ReactNode;
   hideWhenNullish?: boolean;
   /**
-   * Determines whether empty objects or arrays should also trigger the fallback.
-   * - If `true`, even non-null objects or arrays will trigger the fallback if they are empty.
+   * Determines whether a non-boolean, non-nullish trigger should render the fallback
+   * when `radash.isEmpty` considers it empty.
+   * - Empty values include `0`, empty strings, empty arrays or objects, empty `Map`
+   *   or `Set` instances, and invalid dates.
+   * - Boolean and nullish triggers are handled by their dedicated branches.
    * - Default: `false`.
    */
   banEmptyTrigger?: boolean;
@@ -36,7 +39,7 @@ type ShowProps<T> = {
  * Renders `children` if the `trigger` is valid, otherwise renders `fallback`.
  */
 const Show = <T,>({
-  fallback,
+  fallback = null,
   hideWhenNullish = false,
   banEmptyTrigger = false,
   trigger,
