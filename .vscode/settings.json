@@ -1,6 +1,7 @@
 {
   "editor.formatOnSave": true,
   "editor.renderWhitespace": "trailing",
+  "files.eol": "\n",
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     "tsconfig.json": "tsconfig.*.json, env.d.ts, next-*.d.ts",

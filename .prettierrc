@@ -14,7 +14,7 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "useTabs": false,
-  "endOfLine": "auto",
+  "endOfLine": "lf",
 
   "plugins": [
     "@trivago/prettier-plugin-sort-imports",
