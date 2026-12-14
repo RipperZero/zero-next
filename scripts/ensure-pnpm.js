@@ -1,14 +1,22 @@
-/* global process */
+/* eslint-disable no-undef */
 
-// Prefer the package manager's user agent. Fall back to its executable name
-// when the installer does not provide a user agent.
-const userAgent = process.env.npm_config_user_agent || "";
-const executable = process.env.npm_execpath?.split(/[\\/]/).pop() || "";
-const isPnpm = userAgent
-  ? userAgent.startsWith("pnpm/")
-  : /^pnpm(?:\.(?:c?js|mjs|cmd|exe))?$/i.test(executable);
+const ua = process.env.npm_config_user_agent || "";
+const execpath = process.env.npm_execpath || "";
+const pm = process.env.npm_config_user_agent?.split(" ")[0] || "";
 
-if (!isPnpm) {
-  console.error('Installation blocked. Run "pnpm install" in this project.');
+// pnpm characteristics
+const isPNPM =
+  ua.includes("pnpm") || execpath.includes("pnpm") || pm.startsWith("pnpm");
+
+// If it's not pnpm, block installation
+if (!isPNPM) {
+  console.error(`
+❌ Installation blocked.
+This project must be installed using pnpm only.
+
+Detected:
+  npm_execpath: ${execpath}
+  npm_config_user_agent: ${ua}
+`);
   process.exit(1);
 }

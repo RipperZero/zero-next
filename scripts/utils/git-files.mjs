@@ -1,39 +1,46 @@
 import { execFileSync } from "node:child_process";
-import { lstatSync } from "node:fs";
+import { existsSync } from "node:fs";
 
-// Leave generated declarations and package manager lockfiles untouched.
-const excluded = new Set([
-  "next-env.d.ts",
-  "pnpm-lock.yaml",
-  "package-lock.json",
-  "yarn.lock",
-]);
+import { EOL_IGNORE } from "./config.mjs";
 
-export function getTrackedTextFiles() {
-  // Git reports working tree EOLs even without a .gitattributes file.
-  // NUL separators preserve spaces, tabs and non-ASCII characters in paths.
-  const entries = execFileSync("git", ["ls-files", "--eol", "-z"], {
+/**
+ * Returns all Git tracked files.
+ */
+function getTrackedFiles() {
+  return execFileSync("git", ["ls-files", "-z"], {
     encoding: "utf8",
+  })
+    .split("\0")
+    .filter(Boolean);
+}
+
+/**
+ * Determines whether a file is treated as a text file by Git.
+ */
+function isTextFile(file) {
+  const result = execFileSync("git", ["check-attr", "text", "--", file], {
+    encoding: "utf8",
+  }).trim();
+
+  // Example outputs:
+  //
+  // src/App.tsx: text: auto
+  // src/App.tsx: text: set
+  // image.png: text: unspecified
+  // xxx: text: unset
+
+  return result.endsWith(": text: auto") || result.endsWith(": text: set");
+}
+
+/**
+ * Returns all tracked text files, excluding ignored files.
+ */
+export function getTrackedTextFiles() {
+  return getTrackedFiles().filter((file) => {
+    if (EOL_IGNORE.has(file) || !existsSync(file)) {
+      return false;
+    }
+
+    return isTextFile(file);
   });
-  const files = [];
-
-  for (const entry of entries.split("\0")) {
-    if (!entry) continue;
-    const tab = entry.indexOf("\t");
-    const info = entry.slice(0, tab);
-    const file = entry.slice(tab + 1);
-
-    // Skip binary files, explicit CRLF rules and Windows command scripts.
-    if (
-      !/\bw:(?:lf|crlf|mixed|none)\b/.test(info) ||
-      /-text|eol=crlf/.test(info)
-    )
-      continue;
-    if (excluded.has(file) || /\.(bat|cmd)$/i.test(file)) continue;
-    if (!lstatSync(file, { throwIfNoEntry: false })?.isFile()) continue;
-
-    files.push(file);
-  }
-
-  return files;
 }

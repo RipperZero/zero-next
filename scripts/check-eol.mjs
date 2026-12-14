@@ -1,14 +1,32 @@
-import { readFileSync } from "node:fs";
+import fs from "node:fs";
 
 import { getTrackedTextFiles } from "./utils/git-files.mjs";
 
-const files = getTrackedTextFiles();
-const matches = files.filter((file) => readFileSync(file).includes("\r\n"));
+/**
+ * Converts tracked text files from CRLF to LF.
+ */
 
-console.log(`Scanned ${files.length} tracked text file(s).`);
-if (matches.length === 0) {
-  console.log("No CRLF line endings found.");
+const files = getTrackedTextFiles();
+
+const crlfFiles = [];
+
+for (const file of files) {
+  const buffer = fs.readFileSync(file);
+
+  for (let i = 0; i < buffer.length - 1; i++) {
+    if (buffer[i] === 13 && buffer[i + 1] === 10) {
+      crlfFiles.push(file);
+      break;
+    }
+  }
+}
+
+console.log(`Scanned ${files.length} tracked text file(s).\n`);
+
+if (crlfFiles.length === 0) {
+  console.log("✅ All tracked text files already use LF.");
 } else {
-  console.log(`Found CRLF line endings in ${matches.length} file(s):`);
-  for (const file of matches) console.log(file);
+  console.log(`❌ Found ${crlfFiles.length} file(s):\n`);
+
+  crlfFiles.forEach((f) => console.log(f));
 }

@@ -1,25 +1,32 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import process from "node:process";
+import fs from "node:fs";
 
 import { getTrackedTextFiles } from "./utils/git-files.mjs";
 
+// eslint-disable-next-line no-undef
 const dryRun = process.argv.includes("--dry-run");
+
 const files = getTrackedTextFiles();
-let count = 0;
+
+let converted = 0;
 
 for (const file of files) {
-  // Use a one-to-one byte mapping to preserve the BOM and all non-EOL bytes.
-  const original = readFileSync(file, "latin1");
-  if (!original.includes("\r\n")) continue;
+  const original = fs.readFileSync(file, "utf8");
+  const normalized = original.replace(/\r\n/g, "\n");
 
-  if (!dryRun) {
-    writeFileSync(file, original.replaceAll("\r\n", "\n"), "latin1");
+  if (normalized !== original) {
+    converted++;
+
+    if (!dryRun) {
+      fs.writeFileSync(file, normalized, "utf8");
+    }
+
+    console.log(`${dryRun ? "[DryRun]" : "✔"} ${file}`);
   }
-  console.log(`${dryRun ? "[Would convert]" : "[Converted]"} ${file}`);
-  count++;
 }
 
-console.log(`Scanned ${files.length} tracked text file(s).`);
-console.log(
-  `${dryRun ? "Would convert" : "Converted"} ${count} file(s) from CRLF to LF.`,
-);
+console.log("");
+console.log("------------------------------");
+console.log(`Scanned   : ${files.length}`);
+console.log(`Converted : ${converted}`);
+console.log(`Mode      : ${dryRun ? "Dry Run" : "Write"}`);
+console.log("------------------------------");
