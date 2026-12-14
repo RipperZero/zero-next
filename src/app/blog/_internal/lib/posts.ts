@@ -1,3 +1,5 @@
+import { cacheLife } from "next/cache";
+
 import { readdirSync, readFileSync } from "fs";
 import matter from "gray-matter";
 import { join } from "path";
@@ -11,7 +13,10 @@ type PostData = {
 
 const postsDirectory = join(process.cwd(), "posts");
 
-const getSortedPostsData = () => {
+const getSortedPostsData = async () => {
+  "use cache";
+  cacheLife({ revalidate: 60 });
+
   // Get file names under /posts
   const fileNames = readdirSync(postsDirectory);
   const allPostsData = fileNames.map<{ id: string } & PostData>((fileName) => {
@@ -43,6 +48,9 @@ const getSortedPostsData = () => {
 };
 
 const getPostData = async (id: string) => {
+  "use cache";
+  cacheLife({ revalidate: 60 });
+
   const fullPath = join(postsDirectory, `${id}.md`);
   const fileContents = readFileSync(fullPath, "utf8");
 

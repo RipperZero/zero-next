@@ -20,7 +20,7 @@ type ReactComponentsPageProps = {
 
 const ReactComponentsPage: FC<ReactComponentsPageProps> = ({}) => {
   // #region hooks start
-  const [_temp, setTemp] = useState("ReactComponentsPage");
+  const [_temp] = useState("ReactComponentsPage");
   // #endregion hooks end
 
   // #region useEffect functions start

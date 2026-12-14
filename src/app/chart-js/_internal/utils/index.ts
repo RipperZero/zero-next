@@ -3,9 +3,9 @@ import { Color } from "@kurkle/color";
 // Adapted from http://indiegamr.com/generate-repeatable-random-numbers-in-js/
 let _seed = Date.now();
 
-const srand = (seed: number) => {
-  _seed = seed;
-};
+// const srand = (seed: number) => {
+//   _seed = seed;
+// };
 
 const MONTHS = [
   "January",

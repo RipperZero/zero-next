@@ -1,21 +1,7 @@
 import { FC } from "react";
 
-import { _QueryTimestampRes } from "@/_mock/render/_mockAPI";
-import { Result } from "@/shared/utils/createAxiosInstance";
-import { getApiServerURL } from "@/shared/utils/envUtils";
-
 import { TimeSection } from "../_internal/components/client/TimeSection";
-
-const getTimeStamp = async () => {
-  // In the app directory
-  // data fetching with fetch() will default to cache: 'force-cache'
-  const res = await fetch(`${getApiServerURL()}/time/getTimestamp`);
-  const resJSON = (await res.json()) as
-    | Omit<Result<number>, "axios">
-    | undefined;
-
-  return resJSON;
-};
+import { getRenderTimestamp } from "../_internal/getRenderTimestamp";
 
 type SSGPageProps = {
   /**
@@ -35,8 +21,7 @@ type SSGPageProps = {
 
 // @see https://nextjs.org/docs/app/guides/migrating/app-router-migration#static-site-generation-getstaticprops
 const SSGPage: FC<SSGPageProps> = async () => {
-  // const [_error, res] = await tryit(getTimeStamp)();
-  const res = await getTimeStamp();
+  const timestamp = await getRenderTimestamp("max");
   // #region hooks start
   // #endregion hooks end
 
@@ -51,8 +36,8 @@ const SSGPage: FC<SSGPageProps> = async () => {
     <main>
       <TimeSection
         title="SSG"
-        description="Fetched only once, when running build on deployment."
-        timestamp={res?.data}
+        description="Fetched at build time and revalidated after 30 days."
+        timestamp={timestamp}
       />
     </main>
   );

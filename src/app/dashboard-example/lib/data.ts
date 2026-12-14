@@ -1,4 +1,4 @@
-import { unstable_noStore as noStore } from "next/cache";
+import { connection } from "next/server";
 
 import postgres from "postgres";
 
@@ -17,9 +17,7 @@ const sql = postgres(process.env.POSTGRES_URL!, { ssl: "require" });
 const ITEMS_PER_PAGE = 6;
 
 const fetchRevenue = async () => {
-  // Add noStore() here to prevent the response from being cached.
-  // This is equivalent to in fetch(..., {cache: 'no-store'}).
-  noStore();
+  await connection();
 
   try {
     // Artificially delay a response for demo purposes.
@@ -40,7 +38,7 @@ const fetchRevenue = async () => {
 };
 
 const fetchLatestInvoices = async () => {
-  noStore();
+  await connection();
 
   try {
     const data = await sql<LatestInvoiceRaw[]>`
@@ -62,7 +60,7 @@ const fetchLatestInvoices = async () => {
 };
 
 const fetchCardData = async () => {
-  noStore();
+  await connection();
 
   try {
     // You can probably combine these into a single SQL query
@@ -99,7 +97,7 @@ const fetchCardData = async () => {
 };
 
 const fetchFilteredInvoices = async (query: string, currentPage: number) => {
-  noStore();
+  await connection();
 
   const offset = (currentPage - 1) * ITEMS_PER_PAGE;
 
@@ -133,7 +131,7 @@ const fetchFilteredInvoices = async (query: string, currentPage: number) => {
 };
 
 const fetchInvoicesPages = async (query: string) => {
-  noStore();
+  await connection();
   try {
     const data = await sql`SELECT COUNT(*)
     FROM invoices
@@ -155,7 +153,7 @@ const fetchInvoicesPages = async (query: string) => {
 };
 
 const fetchInvoiceById = async (id: string) => {
-  noStore();
+  await connection();
 
   try {
     const data = await sql<InvoiceForm[]>`
@@ -182,6 +180,7 @@ const fetchInvoiceById = async (id: string) => {
 };
 
 const fetchCustomers = async () => {
+  await connection();
   try {
     const customers = await sql<CustomerField[]>`
       SELECT
@@ -199,6 +198,7 @@ const fetchCustomers = async () => {
 };
 
 const fetchFilteredCustomers = async (query: string) => {
+  await connection();
   try {
     const data = await sql<CustomersTableType[]>`
 		SELECT

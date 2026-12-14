@@ -1,4 +1,4 @@
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 

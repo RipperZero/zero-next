@@ -1,13 +1,9 @@
 import { Metadata } from "next";
-
-import { FC, PropsWithChildren, use } from "react";
+import { cacheLife } from "next/cache";
 
 import dayjs from "dayjs";
 
 import { SITE_TITLE } from "./_internal/constants/constants";
-
-// revalidate this page every 60 seconds
-export const revalidate = 60;
 
 const metadata: Metadata = {
   icons: "/favicon.ico",
@@ -24,41 +20,19 @@ const metadata: Metadata = {
   },
 };
 
-type BlogLayoutProps = {
-  /**
-   * The [dynamic route parameters](https://nextjs.org/docs/app/building-your-application/routing/dynamic-routes) object
-   * from the root segment down to that layout.
-   *
-   * @see [Layout Params → optional](https://nextjs.org/docs/app/api-reference/file-conventions/layout#params-optional)
-   */
-  params: Promise<unknown>;
-};
+type BlogLayoutProps = LayoutProps<"/blog">;
 
-// @see https://nextjs.org/docs/app/api-reference/file-conventions/layout#props
-const BlogLayout: FC<PropsWithChildren<BlogLayoutProps>> = ({
-  params,
-  children,
-}) => {
-  // #region hooks start
-  const {} = use(params) ?? {};
+async function BlogLayout({ children }: BlogLayoutProps) {
+  "use cache";
+  cacheLife({ revalidate: 60 });
 
-  // #endregion hooks end
-
-  // #region useEffect functions start
-  // #endregion useEffect functions end
-
-  // #region logic functions start
-  // #endregion logic functions end
-
-  // #region render functions start
   return (
     <div className="flex min-h-screen flex-col items-center justify-between p-24">
       <div>BlogLayout build time {dayjs().format("YYYY-MM-DD HH:mm:ss")}</div>
       {children}
     </div>
   );
-  // #endregion render functions end
-};
+}
 
 export type { BlogLayoutProps };
 export default BlogLayout;

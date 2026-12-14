@@ -111,6 +111,7 @@ const PieChart: FC<PieChartProps> = () => {
             const datasetsLength = chart.current.data.datasets.length;
             const labelsLength = chart.current.data.labels?.length ?? 0;
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const data: any[] = [];
             const backgroundColor: string[] = [];
 

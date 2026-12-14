@@ -1,7 +1,7 @@
-import { mockAxiosInstance } from "./axiosInstance";
+// import { mockAxiosInstance } from "./axiosInstance";
 
-const _queryTimestamp = () => {
-  return mockAxiosInstance.get<number>("/mock-api/render");
-};
+// const _queryTimestamp = () => {
+//   return mockAxiosInstance.get<number>("/mock-api/render");
+// };
 
-export { _queryTimestamp };
+// export { _queryTimestamp };

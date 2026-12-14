@@ -5,4 +5,6 @@ node_modules
 npm-debug.log
 README.md
 .next
+# Keep the local clock override out of Docker builds so they use the remote API.
+.env.production.local
 .git

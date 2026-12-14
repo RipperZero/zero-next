@@ -5,6 +5,10 @@ packages:
 
 # Skip selected native build scripts during install.
 # Keep this list aligned with dependencies that are safe to ignore in CI.
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+allowBuilds:
+  bcrypt: false
+  bufferutil: false
+  sharp: false
+  unrs-resolver: false
+
+minimumReleaseAge: 0

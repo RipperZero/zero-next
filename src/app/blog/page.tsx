@@ -54,7 +54,7 @@ type BlogPageProps = {
 };
 
 const BlogPage: FC<BlogPageProps> = ({ params, searchParams }) => {
-  const allPostsData = getSortedPostsData();
+  const allPostsData = use(getSortedPostsData());
   // #region hooks start
   const {} = use(params) ?? {};
   const {} = use(searchParams) ?? {};

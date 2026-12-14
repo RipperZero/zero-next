@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { sql } from "@vercel/postgres";
+// import { sql } from "@vercel/postgres";
 
 import { signIn } from "../../../../auth";
 
@@ -55,17 +55,17 @@ const createInvoice = async (prevState: State, formData: FormData) => {
   }
 
   // Prepare data for insertion into the database
-  const { customerId, amount, status } = validatedFields.data;
-  const amountInCents = amount * 100;
-  const date = new Date().toISOString().split("T")[0];
+  // const { customerId, amount, status } = validatedFields.data;
+  // const amountInCents = amount * 100;
+  // const date = new Date().toISOString().split("T")[0];
 
   // Insert data into the database
   try {
-    await sql`
-        INSERT INTO invoices (customer_id, amount, status, date)
-        VALUES (${customerId}, ${amountInCents}, ${status}, ${date})
-      `;
-  } catch (error) {
+    // await sql`
+    //     INSERT INTO invoices (customer_id, amount, status, date)
+    //     VALUES (${customerId}, ${amountInCents}, ${status}, ${date})
+    //   `;
+  } catch (_error) {
     // If a database error occurs, return a more specific error.
     return {
       message: "Database Error: Failed to Create Invoice.",
@@ -95,16 +95,16 @@ const updateInvoice = async (
     };
   }
 
-  const { customerId, amount, status } = validatedFields.data;
-  const amountInCents = amount * 100;
+  // const { customerId, amount, status } = validatedFields.data;
+  // const amountInCents = amount * 100;
 
   try {
-    await sql`  
-      UPDATE invoices
-      SET customer_id = ${customerId}, amount = ${amountInCents}, status = ${status}
-      WHERE id = ${id}
-    `;
-  } catch (error) {
+    // await sql`
+    //   UPDATE invoices
+    //   SET customer_id = ${customerId}, amount = ${amountInCents}, status = ${status}
+    //   WHERE id = ${id}
+    // `;
+  } catch (_error) {
     return { message: "Database Error: Failed to Update Invoice." };
   }
 
@@ -112,14 +112,14 @@ const updateInvoice = async (
   redirect("/dashboard-example/dashboard/invoices" as Route);
 };
 
-const deleteInvoice = async (id: string) => {
+const deleteInvoice = async (_id: string) => {
   // throw new Error('Failed to Delete Invoice');
 
   try {
-    await sql`DELETE FROM invoices WHERE id = ${id}`;
+    // await sql`DELETE FROM invoices WHERE id = ${id}`;
     revalidatePath("/dashboard/invoices");
     return { message: "Deleted Invoice" };
-  } catch (error) {
+  } catch (_error) {
     return { message: "Database Error: Failed to Delete Invoice." };
   }
 };

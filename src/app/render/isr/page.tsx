@@ -1,21 +1,7 @@
 import { FC } from "react";
 
-import { Result } from "@/shared/utils/createAxiosInstance";
-import { getApiServerURL } from "@/shared/utils/envUtils";
-
 import { TimeSection } from "../_internal/components/client/TimeSection";
-
-const getTimeStamp = async () => {
-  const res = await fetch(`${getApiServerURL()}/time/getTimestamp`, {
-    next: { revalidate: 5 },
-  });
-  const resJSON = (await res.json()) as
-    | Omit<Result<number>, "axios">
-    | undefined;
-
-  return resJSON;
-};
-// export const revalidate = 60;
+import { getRenderTimestamp } from "../_internal/getRenderTimestamp";
 
 type ISRPageProps = {
   /**
@@ -35,8 +21,7 @@ type ISRPageProps = {
 
 // @see https://nextjs.org/docs/app/guides/migrating/app-router-migration#incremental-static-regeneration-getstaticprops-with-revalidate
 const ISRPage: FC<ISRPageProps> = async () => {
-  // const [_error, res] = await tryit(getTimeStamp)();
-  const res = await getTimeStamp();
+  const timestamp = await getRenderTimestamp(5);
   // #region hooks start
   // #endregion hooks end
 
@@ -52,7 +37,7 @@ const ISRPage: FC<ISRPageProps> = async () => {
       <TimeSection
         title="ISR"
         description="If you visit after the revalidate time (5s), your next full refresh visit will trigger fetch."
-        timestamp={res?.data}
+        timestamp={timestamp}
       />
     </main>
   );
