@@ -14,18 +14,10 @@ WORKDIR /app
 RUN npm config set registry https://registry.npmmirror.com/
 # RUN npm config set proxy http://10.167.23.54:8080/
 
-# Install dependencies based on the preferred package manager
-# COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* .npmrc* ./
-COPY ["package.json","yarn.lock*","package-lock.json*","pnpm-lock.yaml*",".npmrc*","./"]
-# COPY ["package.json","pnpm-lock.yaml","./"]
-
-# RUN \
-#     if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
-#     elif [ -f package-lock.json ]; then npm ci; \
-#     elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i --frozen-lockfile; \
-#     else echo "Lockfile not found." && exit 1; \
-#     fi
-RUN yarn install --frozen-lockfile
+# The preinstall hook checks that dependencies are installed with pnpm.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY scripts/ensure-pnpm.js ./scripts/
+RUN corepack pnpm install --frozen-lockfile
 
 # build stage → build the source
 FROM node-base AS build-stage
@@ -40,13 +32,7 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED=1
 
-# RUN \
-#     if [ -f yarn.lock ]; then yarn run build; \
-#     elif [ -f package-lock.json ]; then npm run build; \
-#     elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
-#     else echo "Lockfile not found." && exit 1; \
-#     fi
-RUN yarn run build
+RUN corepack pnpm run build
 
 # production stage → copy built files then use node to run next
 FROM node-base AS production-stage

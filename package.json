@@ -4,6 +4,7 @@
   "private": true,
   "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "preinstall": "node ./scripts/ensure-pnpm.js",
     "dev": "next dev",
     "build": "next build",
     "generate-docs": "npx typedoc --tsconfig typedoc.json --plugin typedoc-plugin-rename-defaults",
@@ -14,6 +15,9 @@
     "start-after-build": "rimraf ./.next && next build && next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit --pretty false",
+    "check:eol": "node scripts/check-eol.mjs",
+    "convert:eol": "node scripts/convert-eol.mjs",
+    "convert:eol:dry": "node scripts/convert-eol.mjs --dry-run",
     "seed": "node -r dotenv/config ./scripts/seed.js",
     "uninstall-packages": "rimraf ./node_modules"
   },
