@@ -7,8 +7,6 @@
     "preinstall": "node ./scripts/ensure-pnpm.js",
     "dev": "next dev",
     "build": "next build",
-    "generate-docs": "npx typedoc --tsconfig typedoc.json --plugin typedoc-plugin-rename-defaults",
-    "build-with-doc": "npm run generate-docs && next build",
     "delete-built": "rimraf ./.next",
     "packages-inspector": "node-modules-inspector",
     "start": "next start",
@@ -80,8 +78,6 @@
     "rimraf": "^6.1.5",
     "tailwindcss": "4.3.5",
     "ts-node": "^10.9.2",
-    "typedoc": "^0.28.20",
-    "typedoc-plugin-rename-defaults": "^0.7.3",
     "typescript": "^6.0.3"
   }
 }

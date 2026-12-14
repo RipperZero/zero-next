@@ -5,7 +5,7 @@ version: '2.19.1'
   # We need to define the volume in the top-level 
   # volumes: section and then specify the mountpoint in the service config.
 
-services:
+services: {}
   # region zero-next ---start
   # name for the service
   # The name will automatically become a network alias
@@ -16,13 +16,3 @@ services:
   #   ports:
   #     - 3001:3000
   # endregion zero-next  ---end
-
-
-  # region zero-next-doc ---start
-  doc:
-    image: zero-next-doc:8-15
-    build:
-      dockerfile: Dockerfile.docs
-    ports:
-      - 3002:80
-  # endregion zero-next-doc ---end
