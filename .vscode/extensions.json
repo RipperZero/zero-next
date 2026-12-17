@@ -1,7 +1,7 @@
 {
   "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "prettier.prettier-vscode",
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview",
     "naumovs.color-highlight",
     "usernamehw.errorlens",
     "mkxml.vscode-filesize",

@@ -19,7 +19,7 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     "tsconfig.json": "tsconfig.*.json, env.d.ts, next-*.d.ts",
-    "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .prettier*, prettier*, .editorconfig",
+    "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .oxfmt*, oxfmt*, .editorconfig",
     "README.md": "AGENTS.md, CLAUDE.md,"
   },
   "workbench.colorCustomizations": {
@@ -52,6 +52,9 @@
     "activityBarTop.activeBorder": "#15202b",
     "statusBar.inactiveBackground": "#f9e64f"
   },
+  // Use the native language server from the project TypeScript package.
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "./node_modules/typescript",
 
   // #region tailwindCSS ---start
   "tailwindCSS.experimental.configFile": null,
@@ -89,6 +92,5 @@
   "tailwind-fold.autoFold": false,
   // #endregion tailwindCSS ---end
   "cSpell.words": ["ILIKE", "rmax", "rmin", "Theodorus", "unixtime"],
-  "peacock.color": "#f9e64f",
-  "js/ts.tsdk.path": "node_modules\\typescript\\lib"
+  "peacock.color": "#f9e64f"
 }
