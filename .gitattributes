@@ -20,8 +20,6 @@
 .env            text eol=lf
 .env.*          text eol=lf
 .node-version   text eol=lf
-.prettierrc     text eol=lf
-.prettierignore text eol=lf
 .gitattributes  text eol=lf
 .gitignore      text eol=lf
 

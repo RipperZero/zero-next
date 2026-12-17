@@ -59,7 +59,7 @@ const TabPane: FC<TabPaneProps> = ({ tabLabel, blocks }) => {
   return (
     <div
       ref={containerRef}
-      className="h-full overflow-y-auto p-4 scrollbar-thin scrollbar-track-slate-200 scrollbar-thumb-slate-400"
+      className="h-full scrollbar-thin scrollbar-thumb-slate-400 scrollbar-track-slate-200 overflow-y-auto p-4"
     >
       <Row gutter={8}>
         <Col span={20}>{Blocks}</Col>

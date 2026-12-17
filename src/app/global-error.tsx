@@ -17,8 +17,8 @@ const GlobalError: FC<GlobalErrorProps> = ({ error, reset }) => {
 
   // #region logic functions start
   const handleTryAgainClick = () => {
-    reset()
-  }
+    reset();
+  };
   // #endregion logic functions end
 
   // #region render functions start

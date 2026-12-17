@@ -2,7 +2,6 @@
 
 import { FC, MouseEvent, useEffect, useRef, useState } from "react";
 
-import * as echarts from "echarts/core";
 import { useMemoizedFn } from "ahooks";
 import { clsx } from "clsx";
 import {
@@ -10,6 +9,7 @@ import {
   GaugeChart,
   GaugeSeriesOption,
 } from "echarts/charts";
+import * as echarts from "echarts/core";
 import type { ComposeOption, ECharts } from "echarts/core";
 // 引入渲染器
 import { CanvasRenderer } from "echarts/renderers";

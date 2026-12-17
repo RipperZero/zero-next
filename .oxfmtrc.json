@@ -1,0 +1,56 @@
+{
+  // Keep the existing 80-column width and use LF to match .gitattributes.
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "endOfLine": "lf",
+
+  // Preserve package.json key order and skip generated files.
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".next/",
+    "out/",
+    "build/",
+    "node_modules/",
+    ".agents/skills/",
+    "pnpm-lock.yaml",
+    "next-env.d.ts",
+    ".dockerignore"
+  ],
+
+  // Preserve the existing import group order. Groups use globs and have blank lines between them.
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "next-packages",
+        "elementNamePattern": ["next*", "next*/**"]
+      },
+      {
+        "groupName": "react-packages",
+        "elementNamePattern": ["react*", "react*/**"]
+      },
+      {
+        "groupName": "antd-packages",
+        "elementNamePattern": ["antd*", "antd*/**"]
+      },
+      {
+        "groupName": "api-aliases",
+        "elementNamePattern": ["@api.*", "@api.*/**"]
+      },
+      { "groupName": "project-aliases", "elementNamePattern": ["@/**", "/**"] }
+    ],
+    "groups": [
+      "next-packages",
+      "react-packages",
+      "antd-packages",
+      ["builtin", "external", "subpath", "unknown"],
+      "api-aliases",
+      "project-aliases",
+      ["parent", "sibling", "index", "style"]
+    ],
+    // Keep side-effect imports in their original order to preserve stylesheet and initialization order.
+    "sortSideEffects": false
+  },
+
+  // Use the Tailwind v4 stylesheet entry point to recognize custom theme values and utilities.
+  "sortTailwindcss": { "stylesheet": "./src/app/globals.css" }
+}

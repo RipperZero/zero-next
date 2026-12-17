@@ -2,9 +2,8 @@ import Image from "next/image";
 
 import { FC } from "react";
 
-import { clsx } from "clsx";
-
 import { ArrowPathIcon } from "@heroicons/react/24/outline";
+import { clsx } from "clsx";
 
 import { fetchLatestInvoices } from "../../lib/data";
 

@@ -1,0 +1,129 @@
+{
+  // Enable editor completion and validation for the installed Oxlint version.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Enable native TypeScript, React, Next.js, import and accessibility rules. Core JavaScript rules are always available.
+  "plugins": ["typescript", "react", "nextjs", "import", "jsx-a11y"],
+  // Use the official eslint-plugin-react-hooks for Hooks and
+  // React Compiler checks to avoid duplicate diagnostics.
+  // Oxlint reserves the react-hooks namespace for its native rules.
+  "jsPlugins": [
+    { "name": "official-hooks", "specifier": "eslint-plugin-react-hooks" }
+  ],
+  // Opt into individual rules instead of enabling the entire correctness category.
+  "categories": { "correctness": "off" },
+  // Keep the project-specific ESLint ignores.
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "next-custom-env.d.ts",
+    "next-svgr.d.ts"
+  ],
+  // Next.js runs code in both the browser and Node.js.
+  "env": { "browser": true, "node": true },
+  "rules": {
+    // Official recommended preset from eslint-plugin-react-hooks 7.1.1.
+    // Sync this block with configs.recommended.rules when upgrading the plugin.
+    "official-hooks/rules-of-hooks": "error",
+    "official-hooks/exhaustive-deps": "warn",
+    "official-hooks/static-components": "error",
+    "official-hooks/use-memo": "error",
+    "official-hooks/preserve-manual-memoization": "error",
+    "official-hooks/incompatible-library": "warn",
+    "official-hooks/immutability": "error",
+    "official-hooks/globals": "error",
+    "official-hooks/refs": "error",
+    "official-hooks/set-state-in-effect": "error",
+    "official-hooks/error-boundaries": "error",
+    "official-hooks/purity": "error",
+    "official-hooks/set-state-in-render": "error",
+    "official-hooks/unsupported-syntax": "warn",
+    "official-hooks/config": "error",
+    "official-hooks/gating": "error",
+
+    // Match the Core Web Vitals severities for the Next.js rules available in Oxlint.
+    "nextjs/google-font-display": "warn",
+    "nextjs/google-font-preconnect": "warn",
+    "nextjs/next-script-for-ga": "warn",
+    "nextjs/no-async-client-component": "warn",
+    "nextjs/no-before-interactive-script-outside-document": "warn",
+    "nextjs/no-css-tags": "warn",
+    "nextjs/no-head-element": "warn",
+    "nextjs/no-html-link-for-pages": "error",
+    "nextjs/no-img-element": "warn",
+    "nextjs/no-page-custom-font": "warn",
+    "nextjs/no-styled-jsx-in-document": "warn",
+    "nextjs/no-sync-scripts": "error",
+    "nextjs/no-title-in-document-head": "warn",
+    "nextjs/no-typos": "warn",
+    "nextjs/no-unwanted-polyfillio": "warn",
+    "nextjs/inline-script-id": "error",
+    "nextjs/no-assign-module-variable": "error",
+    "nextjs/no-document-import-in-page": "error",
+    "nextjs/no-duplicate-head": "error",
+    "nextjs/no-head-import-in-document": "error",
+    "nextjs/no-script-component-in-head": "error",
+
+    // Preserve React, import and accessibility checks from eslint-config-next.
+    "react/display-name": "error",
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "import/no-anonymous-default-export": "warn",
+    "jsx-a11y/alt-text": ["warn", { "elements": ["img"], "img": ["Image"] }],
+    "jsx-a11y/aria-props": "warn",
+    "jsx-a11y/aria-proptypes": "warn",
+    "jsx-a11y/aria-unsupported-elements": "warn",
+    "jsx-a11y/role-has-required-aria-props": "warn",
+    "jsx-a11y/role-supports-aria-props": "warn",
+
+    // Keep the TypeScript preset's supported checks.
+    "no-array-constructor": "error",
+    "no-unused-expressions": "warn",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error",
+
+    // Preserve the existing TypeScript warning levels and underscore exemptions.
+    "typescript/no-explicit-any": "warn",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_"
+      }
+    ],
+
+    "no-empty": "warn",
+    "no-irregular-whitespace": "warn"
+  },
+  // TypeScript checks unresolved names in TS/TSX. Keep ESLint's check for JS.
+  "overrides": [
+    { "files": ["**/*.{js,jsx,mjs,cjs}"], "rules": { "no-undef": "error" } }
+  ]
+}

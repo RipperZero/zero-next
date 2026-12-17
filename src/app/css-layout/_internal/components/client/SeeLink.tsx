@@ -19,7 +19,7 @@ const SeeLink: FC<SeeLinkProps> = ({ openUrl }) => {
   // #region render functions start
   return (
     <h3
-      className="cursor-pointer select-none text-2xl text-blue-600 hover:!underline"
+      className="cursor-pointer text-2xl text-blue-600 select-none hover:underline!"
       onClick={() => {
         window.open(openUrl);
       }}

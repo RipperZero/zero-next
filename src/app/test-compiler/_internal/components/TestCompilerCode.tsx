@@ -159,7 +159,6 @@ const TestCompilerPage: FC<TestCompilerPageProps> = ({
 
         <button
           className="w-[200px] cursor-pointer border"
-          // eslint-disable-next-line react-hooks/immutability
           onClick={() => {
             objC.count += 1;
             refC.current.count += 1;

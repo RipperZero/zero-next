@@ -6,9 +6,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 import { FC } from "react";
 
-import { clsx } from "clsx";
-
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { clsx } from "clsx";
 
 import { generatePagination } from "../../lib/utils";
 

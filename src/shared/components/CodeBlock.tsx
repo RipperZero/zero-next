@@ -45,7 +45,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
               {({ style, tokens, getLineProps, getTokenProps }) => {
                 return (
                   <pre
-                    className="w-4/5 whitespace-pre-wrap break-words"
+                    className="w-4/5 wrap-break-word whitespace-pre-wrap"
                     style={style}
                   >
                     {tokens.map((line, tokenIndex) => (
